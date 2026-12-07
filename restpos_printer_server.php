@@ -24,6 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 // -------------------------------------------------------------
 // Helper Functions for Server & Printer Detection
 // -------------------------------------------------------------
+// index.php (console test print) declares these too and then includes this file
+if (!function_exists('getServerIP')) {
 function getServerIP()
 {
     $ip = $_SERVER['SERVER_ADDR'] ?? '';
@@ -33,7 +35,9 @@ function getServerIP()
     }
     return $ip;
 }
+}
 
+if (!function_exists('getConnectedPrinters')) {
 function getConnectedPrinters()
 {
     $printers = [];
@@ -58,6 +62,7 @@ function getConnectedPrinters()
         }
     }
     return $printers;
+}
 }
 
 // -------------------------------------------------------------
